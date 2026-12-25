@@ -15,6 +15,7 @@ Route::get('/admin/logout', [AdminController::class, 'logout']);
 
 Route::get('/admin/dashboard', [AdminController::class, 'index']);
 Route::post('/admin/store', [AdminController::class, 'store']);
+Route::post('/admin/update/{id}', [AdminController::class, 'update']);
 Route::post('/admin/request-otp', [AdminController::class, 'requestOtp']);
 Route::post('/admin/verify-otp', [AdminController::class, 'verifyOtp']);
 Route::get('/admin/send-link/{id}', [AdminController::class, 'sendLoginLink']);
