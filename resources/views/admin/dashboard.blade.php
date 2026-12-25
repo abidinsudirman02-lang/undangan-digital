@@ -61,22 +61,22 @@
     <div id="addModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-xl p-6 w-full max-w-md shadow-xl">
             <h2 class="text-lg font-bold mb-4">Tambah Pelanggan Baru</h2>
-            <form id="formAddCustomer" class="space-y-3">
+            <form id="formAddCustomer" action="{{ url('/admin/store') }}" method="POST" class="space-y-3">
                 @csrf
                 <div>
                     <label class="text-sm font-medium">Nama Laki-laki</label>
-                    <input type="text" id="groom_name" oninput="checkFormComplete()"
+                    <input type="text" id="groom_name" name="groom_name" oninput="checkFormComplete()"
                         class="w-full border p-2 rounded" required>
                 </div>
                 <div>
                     <label class="text-sm font-medium">Nama Wanita</label>
-                    <input type="text" id="bride_name" oninput="checkFormComplete()"
+                    <input type="text" id="bride_name" name="bride_name" oninput="checkFormComplete()"
                         class="w-full border p-2 rounded" required>
                 </div>
                 <div>
                     <label class="text-sm font-medium">Desain Undangan</label>
-                    <select id="design_template" onchange="checkFormComplete()" class="w-full border p-2 rounded"
-                        required>
+                    <select id="design_template" name="design_template" onchange="checkFormComplete()"
+                        class="w-full border p-2 rounded" required>
                         <option value="">-- Pilih Desain --</option>
                         <option value="template-1">Desain Elegan Gold</option>
                         <option value="template-2">Desain Floral Pastel</option>
@@ -84,14 +84,13 @@
                 </div>
                 <div>
                     <label class="text-sm font-medium">Masa Berlaku Akun</label>
-                    <input type="date" id="expires_at" onchange="checkFormComplete()"
+                    <input type="date" id="expires_at" name="expires_at" onchange="checkFormComplete()"
                         class="w-full border p-2 rounded" required>
                 </div>
                 <div>
                     <label class="text-sm font-medium">Password</label>
                     <div class="flex gap-2">
-                        <input type="text" id="password" class="w-full border p-2 rounded" required>
-                        <!-- Tombol acak password (muncul otomatis jika semua form di atas terisi) -->
+                        <input type="text" id="password" name="password" class="w-full border p-2 rounded" required>
                         <button type="button" id="btn-generate-password" onclick="generateCustomPassword()"
                             class="hidden bg-gray-800 text-white px-3 py-2 rounded text-sm" title="Buat Password Acak">
                             🎲

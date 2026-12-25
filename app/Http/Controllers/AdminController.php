@@ -71,7 +71,7 @@ class AdminController extends Controller
             'updated_at' => now(),
         ]);
 
-        return response()->json(['status' => 'success', 'message' => 'Pelanggan berhasil ditambahkan!']);
+        return redirect('/admin/dashboard')->with('success', 'Pelanggan berhasil ditambahkan!');
     }
 
     public function requestOtp(Request $request)
